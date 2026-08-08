@@ -1,11 +1,15 @@
 import * as React from "react";
 import { DEMO_CREDENTIALS } from "../lib/demoAuth";
+import type { AdminRole } from "../types";
 
 export type Role = 'admin' | 'student' | null;
 
 interface User {
+  id: string;
   email: string;
-  role: Role;
+  name: string;
+  role: "student" | "admin";
+  adminRole?: AdminRole;
 }
 
 interface AuthContextType {
@@ -30,14 +34,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await new Promise(resolve => setTimeout(resolve, 300));
     
     if (email === DEMO_CREDENTIALS.admin.email && password === DEMO_CREDENTIALS.admin.password) {
-      const u = { email, role: 'admin' as Role };
+      const u = { id: 'admin-1', name: 'Admin', email, role: 'admin' as const, adminRole: 'super_admin' as AdminRole };
       setUser(u);
       localStorage.setItem('trackit_user', JSON.stringify(u));
       return;
     }
     
     if (email === DEMO_CREDENTIALS.student.email && password === DEMO_CREDENTIALS.student.password) {
-      const u = { email, role: 'student' as Role };
+      const u = { id: 'student-1', name: 'Student', email, role: 'student' as const };
       setUser(u);
       localStorage.setItem('trackit_user', JSON.stringify(u));
       return;

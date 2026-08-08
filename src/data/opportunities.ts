@@ -1,4 +1,4 @@
-import type { Opportunity, TrackedOpportunity, ActivityLog } from '../types';
+import type { Opportunity, TrackedOpportunity, ActivityLog, Submission } from '../types';
 
 const now = Date.now();
 const addHours = (hours: number) => new Date(now + hours * 60 * 60 * 1000).toISOString();
@@ -442,3 +442,54 @@ export let MOCK_ACTIVITY_LOG: ActivityLog[] = [
   { id: 'act-2', actor: 'System', action: 'closed', targetTitle: 'Data Science Intern', timestamp: addDays(-1) },
   { id: 'act-3', actor: 'Admin', action: 'updated', targetTitle: 'ETHIndia 2026', timestamp: addDays(-3) }
 ];
+
+export let MOCK_SUBMISSIONS: Submission[] = [
+    {
+      id: 'sub-1',
+      title: 'Software Engineer Intern',
+      orgName: 'StartupX',
+      type: 'internship',
+      deadline: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+      tags: ['SDE', 'Web3'],
+      location: { type: 'remote' },
+      compensation: { type: 'paid', amount: '000/mo' },
+      description: 'Found this cool internship on a job board. Looks like they need React devs.',
+      eligibility: 'Anyone in college.',
+      postedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+      link: 'https://example.com/startupx',
+      submittedBy: 'student1@trackit.dev',
+      moderationStatus: 'pending'
+    },
+    {
+      id: 'sub-2',
+      title: 'AI Hackathon',
+      orgName: 'Local University',
+      type: 'hackathon',
+      deadline: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+      tags: ['ML'],
+      location: { type: 'onsite', city: 'Mumbai' },
+      compensation: { type: 'paid', amount: '₹50,000' },
+      description: 'Annual AI hackathon. Need to register soon!',
+      eligibility: 'Open to all.',
+      postedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+      link: 'https://example.com/aihack',
+      submittedBy: 'student2@trackit.dev',
+      moderationStatus: 'pending'
+    },
+    {
+      id: 'sub-3',
+      title: 'Data Analyst Intern',
+      orgName: 'FinanceCorp',
+      type: 'internship',
+      deadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+      tags: ['Data'],
+      location: { type: 'hybrid', city: 'Bangalore' },
+      compensation: { type: 'paid', amount: '₹30,000' },
+      description: 'My senior told me about this.',
+      eligibility: '',
+      postedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+      link: 'https://example.com/financecorp',
+      submittedBy: 'student3@trackit.dev',
+      moderationStatus: 'flagged'
+    }
+  ];

@@ -15,6 +15,10 @@ import { TrackedProvider } from "./contexts/TrackedContext";
 import { PostOpportunity } from "./pages/admin/PostOpportunity";
 import { ManageListings } from "./pages/admin/ManageListings";
 
+import { AuditLog } from "./pages/admin/AuditLog";
+import { ImportCSV } from "./pages/admin/ImportCSV";
+import { ModerationQueue } from "./pages/admin/ModerationQueue";
+
 function RootRedirect() {
   const { user, role } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
@@ -47,7 +51,9 @@ export default function App() {
             <Route path="post" element={<PostOpportunity />} />
             <Route path="opportunities/:id/edit" element={<PostOpportunity />} />
             <Route path="manage" element={<ManageListings />} />
-            <Route path="moderation" element={<AdminDashboard />} />
+            <Route path="moderation" element={<ModerationQueue />} />
+            <Route path="import" element={<ImportCSV />} />
+            <Route path="audit" element={<AuditLog />} />
             <Route path="settings" element={<AdminDashboard />} />
           </Route>
 

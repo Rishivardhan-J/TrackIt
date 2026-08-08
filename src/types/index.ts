@@ -51,3 +51,12 @@ export interface ActivityLog {
   targetTitle: string;
   timestamp: string;
 }
+
+export type AdminRole = 'super_admin' | 'moderator';
+
+export interface Submission extends Omit<Opportunity, 'trackCount' | 'viewCount' | 'status' | 'publishAt' | 'verified'> {
+  id: string; // Keep ID since Omit removed it if we omit it, wait Omit didn't remove id.
+  submittedBy: string;
+  moderationStatus: 'pending' | 'flagged' | 'approved' | 'rejected';
+  internalNote?: string;
+}

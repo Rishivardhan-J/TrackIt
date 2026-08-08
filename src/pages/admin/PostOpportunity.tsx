@@ -1,7 +1,7 @@
 import * as React from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, Link, useLocation } from "react-router-dom";
 import type { CompensationType } from "../../types";
-import { getOpportunityById, createOpportunity, updateOpportunity } from "../../lib/dataService";
+import { getOpportunityById, createOpportunity, updateOpportunity, approveSubmission } from "../../lib/dataService";
 import { Input } from "../../components/ui/Input";
 import { Button } from "../../components/ui/Button";
 import { Textarea } from "../../components/ui/Textarea";
@@ -21,6 +21,9 @@ const TAG_OPTIONS = ['SDE', 'ML', 'Design', 'Web3', 'Core', 'Data', 'Product', '
 export function PostOpportunity() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const prefill = location.state?.prefill;
+  const submissionId = location.state?.prefill?.id;
   
   const [loading, setLoading] = React.useState(!!id);
   const [saving, setSaving] = React.useState(false);
@@ -80,8 +83,31 @@ export function PostOpportunity() {
         }
         setLoading(false);
       });
+    } else if (prefill) {
+      const opp = prefill;
+      setType(opp.type);
+      setTitle(opp.title);
+      setOrgName(opp.orgName);
+      setDescription(opp.description);
+      setEligibility(opp.eligibility);
+      if (opp.type === 'internship') {
+        setStipendAmount(opp.compensation.amount || '');
+        setIsUnpaid(opp.compensation.type === 'unpaid');
+        setDuration(opp.duration || '');
+      } else {
+        setPrizeTotal(opp.compensation.amount || '');
+        setTeamSize(opp.teamSize || '');
+      }
+      setDeadline(new Date(opp.deadline).toISOString().slice(0, 16));
+      setLink(opp.link || '');
+      setLocationType(opp.location.type as 'remote' | 'onsite' | 'hybrid');
+      setCity(opp.location.city || '');
+      setTags(opp.tags);
+      setLoading(false);
+    } else {
+      setLoading(false);
     }
-  }, [id]);
+  }, [id, prefill]);
 
   const handleSave = async (status: 'draft' | 'live') => {
     setSaving(true);
@@ -115,6 +141,8 @@ export function PostOpportunity() {
 
     if (id) {
       await updateOpportunity(id, oppData);
+    } else if (submissionId) {
+      await approveSubmission(submissionId, oppData);
     } else {
       await createOpportunity(oppData);
     }

@@ -6,17 +6,23 @@ import { Card } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Checkbox } from "../../components/ui/Checkbox";
-import { IconEdit, IconCopy, IconTrash, IconSearch } from "@tabler/icons-react";
+import { AnalyticsPanel } from "../../components/admin/AnalyticsPanel";
+import { IconEdit, IconCopy, IconTrash, IconSearch, IconTrendingUp } from "@tabler/icons-react";
 import { cn } from "../../lib/utils";
 import { format } from "date-fns";
 
+import { useAuth } from "../../contexts/AuthContext";
+
 export function ManageListings() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const isSuperAdmin = user?.adminRole === 'super_admin';
   const [listings, setListings] = React.useState(MOCK_OPPORTUNITIES);
   const [selectedIds, setSelectedIds] = React.useState<Set<string>>(new Set());
 
   const [filterStatus, setFilterStatus] = React.useState<'all' | 'live' | 'draft' | 'closed'>('all');
   const [search, setSearch] = React.useState("");
+  const [analyticsFor, setAnalyticsFor] = React.useState<any>(null);
 
   // Auto-expire on mount
   React.useEffect(() => {
@@ -150,15 +156,20 @@ export function ManageListings() {
                   </td>
                   <td className="p-4 text-right">
                     <div className="flex justify-end items-center gap-2">
+                      <button onClick={() => setAnalyticsFor(l)} className="p-1.5 text-text-secondary hover:text-text-primary bg-surface-2 hover:bg-surface-3 rounded transition-colors" title="Analytics">
+                        <IconTrendingUp className="w-4 h-4" />
+                      </button>
                       <button onClick={() => navigate(`/admin/opportunities/${l.id}/edit`)} className="p-1.5 text-text-secondary hover:text-text-primary bg-surface-2 hover:bg-surface-3 rounded transition-colors" title="Edit">
                         <IconEdit className="w-4 h-4" />
                       </button>
                       <button onClick={() => handleDuplicate(l.id)} className="p-1.5 text-text-secondary hover:text-text-primary bg-surface-2 hover:bg-surface-3 rounded transition-colors" title="Duplicate">
                         <IconCopy className="w-4 h-4" />
                       </button>
-                      <button onClick={() => handleDelete(l.id)} className="p-1.5 text-danger/70 hover:text-danger bg-danger-bg hover:bg-danger-bg/80 rounded transition-colors" title="Delete">
-                        <IconTrash className="w-4 h-4" />
-                      </button>
+                      {isSuperAdmin && (
+                        <button onClick={() => handleDelete(l.id)} className="p-1.5 text-danger/70 hover:text-danger bg-danger-bg hover:bg-danger-bg/80 rounded transition-colors" title="Delete">
+                          <IconTrash className="w-4 h-4" />
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -184,15 +195,24 @@ export function ManageListings() {
             Selected
           </div>
           <div className="flex gap-2">
-            <Button variant="secondary" size="sm" onClick={handleBulkDelete} className="hover:bg-danger-bg hover:text-danger hover:border-danger transition-colors">
-              Delete Selected
-            </Button>
+            {isSuperAdmin && (
+              <Button variant="secondary" size="sm" onClick={handleBulkDelete} className="hover:bg-danger-bg hover:text-danger hover:border-danger transition-colors">
+                Delete Selected
+              </Button>
+            )}
             <Button size="sm">
               Bulk Edit Tags
             </Button>
           </div>
         </div>
       </Card>
+      {analyticsFor && (
+        <AnalyticsPanel 
+          opportunityId={analyticsFor.id} 
+          title={analyticsFor.title} 
+          onClose={() => setAnalyticsFor(null)} 
+        />
+      )}
     </div>
   );
 }
