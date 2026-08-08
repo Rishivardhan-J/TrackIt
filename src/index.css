@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0A0A0B;
+    --surface-1: #121214;
+    --surface-2: #17171A;
+    --surface-3: #1D1D21;
+    --border: rgba(255,255,255,0.06);
+    --border-strong: rgba(255,255,255,0.11);
+
+    --text-primary: #EDEDEF;
+    --text-secondary: #8B8B93;
+    --text-muted: #56565E;
+
+    --accent: #6E6BFF;
+    --accent-dim: rgba(110,107,255,0.14);
+    --accent-line: rgba(110,107,255,0.35);
+
+    --safe: #4ADE80;
+    --safe-bg: rgba(74,222,128,0.10);
+    --warn: #FACC15;
+    --warn-bg: rgba(250,204,21,0.10);
+    --danger: #FB7185;
+    --danger-bg: rgba(251,113,133,0.10);
+  }
+
+  body {
+    @apply bg-bg text-text-primary font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

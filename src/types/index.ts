@@ -1,0 +1,40 @@
+export type OpportunityType = 'internship' | 'hackathon';
+export type LocationType = 'remote' | 'onsite' | 'hybrid';
+export type CompensationType = 'paid' | 'unpaid';
+
+export interface Opportunity {
+  id: string;
+  title: string;
+  orgName: string;
+  type: OpportunityType;
+  deadline: string; // ISO string
+  tags: string[];
+  location: {
+    type: LocationType;
+    city?: string; // Optional if remote
+  };
+  compensation: {
+    type: CompensationType;
+    amount?: string; // E.g., "₹35,000/month", "₹1,20,000 Prize Pool"
+    details?: string;
+  };
+  trackCount: number;
+  viewCount: number;
+  verified: boolean;
+  description: string;
+  eligibility: string;
+  postedAt: string; // ISO string
+}
+
+export type PipelineStatus = 'interested' | 'applied' | 'interview' | 'accepted' | 'rejected';
+
+export interface TrackedOpportunity {
+  id: string;
+  opportunityId: string;
+  userId: string;
+  status: PipelineStatus;
+  notes: string;
+  interviewDate?: string; // ISO string if applicable
+  addedAt: string; // ISO string
+  updatedAt: string; // ISO string
+}
