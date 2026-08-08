@@ -7,6 +7,10 @@ import { AdminDashboard } from "./pages/admin/Dashboard";
 import { DevComponents } from "./pages/DevComponents";
 
 import { OpportunitiesBrowse } from "./pages/student/Opportunities";
+import { OpportunityDetail } from "./pages/student/OpportunityDetail";
+import { TrackedKanban } from "./pages/student/Tracked";
+import { StudentCalendar } from "./pages/student/Calendar";
+import { TrackedProvider } from "./contexts/TrackedContext";
 
 function RootRedirect() {
   const { user, role } = useAuth();
@@ -22,12 +26,16 @@ export default function App() {
           <Route path="/" element={<RootRedirect />} />
           <Route path="/login" element={<Login />} />
           
-          <Route path="/student" element={<AppShell allowedRole="student" />}>
+          <Route path="/student" element={
+            <TrackedProvider>
+              <AppShell allowedRole="student" />
+            </TrackedProvider>
+          }>
             <Route index element={<StudentDashboard />} />
             <Route path="opportunities" element={<OpportunitiesBrowse />} />
-            <Route path="opportunities/:id" element={<StudentDashboard />} />
-            <Route path="tracked" element={<StudentDashboard />} />
-            <Route path="calendar" element={<StudentDashboard />} />
+            <Route path="opportunities/:id" element={<OpportunityDetail />} />
+            <Route path="tracked" element={<TrackedKanban />} />
+            <Route path="calendar" element={<StudentCalendar />} />
             <Route path="settings" element={<StudentDashboard />} />
           </Route>
 

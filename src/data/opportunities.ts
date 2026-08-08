@@ -328,7 +328,7 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
   }
 ];
 
-export const MOCK_TRACKED: TrackedOpportunity[] = [
+export let MOCK_TRACKED: TrackedOpportunity[] = [
   {
     id: "trk-1",
     opportunityId: "opp-106", // Google
