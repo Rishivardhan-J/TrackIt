@@ -72,3 +72,100 @@ export async function getComments(_opportunityId: string) {
     { id: 'c2', author: 'Rahul', role: 'Student', text: 'Does anyone know if we need to send the transcripts physically?', date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() }
   ];
 }
+
+import { MOCK_ACTIVITY_LOG } from '../data/opportunities';
+import type { ActivityLog } from '../types';
+
+export async function createOpportunity(opp: Omit<Opportunity, 'id' | 'postedAt' | 'trackCount' | 'viewCount' | 'verified'>): Promise<Opportunity> {
+  await delay(200);
+  const newOpp: Opportunity = {
+    ...opp,
+    id: `opp-${Date.now()}`,
+    postedAt: new Date().toISOString(),
+    trackCount: 0,
+    viewCount: 0,
+    verified: false,
+  };
+  MOCK_OPPORTUNITIES.unshift(newOpp);
+  
+  MOCK_ACTIVITY_LOG.unshift({
+    id: `act-${Date.now()}`,
+    actor: 'Admin',
+    action: 'created',
+    targetTitle: newOpp.title,
+    timestamp: new Date().toISOString()
+  });
+
+  return newOpp;
+}
+
+export async function updateOpportunity(id: string, updates: Partial<Opportunity>): Promise<Opportunity | null> {
+  await delay(200);
+  const idx = MOCK_OPPORTUNITIES.findIndex(o => o.id === id);
+  if (idx === -1) return null;
+  
+  MOCK_OPPORTUNITIES[idx] = { ...MOCK_OPPORTUNITIES[idx], ...updates };
+  
+  MOCK_ACTIVITY_LOG.unshift({
+    id: `act-${Date.now()}`,
+    actor: 'Admin',
+    action: 'updated',
+    targetTitle: MOCK_OPPORTUNITIES[idx].title,
+    timestamp: new Date().toISOString()
+  });
+
+  return MOCK_OPPORTUNITIES[idx];
+}
+
+export async function deleteOpportunity(id: string): Promise<boolean> {
+  await delay(200);
+  const idx = MOCK_OPPORTUNITIES.findIndex(o => o.id === id);
+  if (idx === -1) return false;
+  
+  const title = MOCK_OPPORTUNITIES[idx].title;
+  MOCK_OPPORTUNITIES.splice(idx, 1);
+  
+  MOCK_ACTIVITY_LOG.unshift({
+    id: `act-${Date.now()}`,
+    actor: 'Admin',
+    action: 'deleted',
+    targetTitle: title,
+    timestamp: new Date().toISOString()
+  });
+
+  return true;
+}
+
+export async function duplicateOpportunity(id: string): Promise<Opportunity | null> {
+  await delay(200);
+  const existing = MOCK_OPPORTUNITIES.find(o => o.id === id);
+  if (!existing) return null;
+  
+  const cloned: Opportunity = {
+    ...existing,
+    id: `opp-${Date.now()}`,
+    title: `${existing.title} (Copy)`,
+    status: 'draft',
+    trackCount: 0,
+    viewCount: 0,
+    postedAt: new Date().toISOString(),
+  };
+  
+  MOCK_OPPORTUNITIES.unshift(cloned);
+  return cloned;
+}
+
+export async function checkAndExpireListings(): Promise<void> {
+  await delay(100);
+  const now = Date.now();
+  MOCK_OPPORTUNITIES.forEach(opp => {
+    if (opp.status === 'live' && new Date(opp.deadline).getTime() < now) {
+      opp.status = 'closed';
+    }
+  });
+}
+
+export async function getActivityLog(): Promise<ActivityLog[]> {
+  await delay(150);
+  return [...MOCK_ACTIVITY_LOG];
+}

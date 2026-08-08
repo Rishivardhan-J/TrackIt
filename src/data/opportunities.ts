@@ -1,11 +1,11 @@
-import type { Opportunity, TrackedOpportunity } from '../types';
+import type { Opportunity, TrackedOpportunity, ActivityLog } from '../types';
 
 const now = Date.now();
 const addHours = (hours: number) => new Date(now + hours * 60 * 60 * 1000).toISOString();
 const addDays = (days: number) => new Date(now + days * 24 * 60 * 60 * 1000).toISOString();
 const subtractDays = (days: number) => new Date(now - days * 24 * 60 * 60 * 1000).toISOString();
 
-export const MOCK_OPPORTUNITIES: Opportunity[] = [
+export let MOCK_OPPORTUNITIES: Opportunity[] = [
   {
     id: "opp-101",
     title: "Frontend Engineering Intern",
@@ -20,6 +20,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Join the core frontend team at CRED to build high-performance, animation-heavy mobile and web interfaces. You will work closely with the design team to implement complex micro-interactions.",
     eligibility: "B.Tech/B.E. 2025 graduates, 8.0+ CGPA. Experience with React Native or Framer Motion is a strong plus.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(14)
   },
   {
@@ -36,6 +38,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Help optimize delivery routes and inventory predictions using historical spatial-temporal data. You will be writing production pipelines in Python and PySpark.",
     eligibility: "Open to 3rd and 4th year students. Strong fundamentals in statistics and SQL required.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(5)
   },
   {
@@ -52,6 +56,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Asia's largest Ethereum hackathon is back. Build the future of decentralization with top builders over 36 continuous hours of hacking.",
     eligibility: "Open to all university students and early-stage professionals worldwide. Max team size: 4.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(30)
   },
   {
@@ -68,6 +74,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Redefine digital payments for millions of Indian businesses. Work on the core checkout flow, creating wireframes, prototypes, and high-fidelity mockups.",
     eligibility: "Portfolio required. Open to all students pursuing B.Des/M.Des or equivalent.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(7)
   },
   {
@@ -84,6 +92,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: false,
     description: "A 48-hour online hackathon sponsored by X Labs focusing on generative AI applications for the creator economy.",
     eligibility: "Global online hackathon. Open to students and professionals. Teams up to 5.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(2)
   },
   {
@@ -100,6 +110,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Write code that billions of users interact with every day. As a SWE intern, you'll tackle challenging technical problems spanning across systems, networking, and core infrastructure.",
     eligibility: "Currently pursuing a BS, MS or PhD in Computer Science. Expected graduation in 2025/2026.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(1)
   },
   {
@@ -116,6 +128,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Help scale Appwrite's open-source ecosystem. You'll contribute to the core codebase, triage issues, and create developer tooling.",
     eligibility: "Must have previous contributions to open-source projects. Familiarity with PHP, Node.js, and Docker is a plus.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(10)
   },
   {
@@ -132,6 +146,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: false,
     description: "Annual hardware and IoT hackathon hosted by the Electronics club at BITS Pilani. Hardware kits will be provided on-site.",
     eligibility: "Open to all college students in India. Must attend on-site.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(20)
   },
   {
@@ -148,6 +164,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Drive user acquisition strategies and manage social media campaigns for India's fastest-growing investment platform.",
     eligibility: "Students pursuing BBA/MBA. Strong analytical skills and creativity.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(8)
   },
   {
@@ -164,6 +182,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "An intensive 8-week fellowship where you'll shadow partners, conduct market research on early-stage startups, and help write investment memos.",
     eligibility: "Pre-final and final year undergrads. Deep interest in startups and technology.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(2)
   },
   {
@@ -180,6 +200,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Work with the design team to conduct user research, create journey maps, and iterate on the food delivery app interface.",
     eligibility: "Familiarity with Figma and user research methodologies.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(11)
   },
   {
@@ -196,6 +218,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Build innovative financial products using the Stripe API. Submissions open globally for novel payment routing, crypto integrations, and billing solutions.",
     eligibility: "Open to developers 18+. Max team size 3.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(1)
   },
   {
@@ -212,6 +236,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Automate infrastructure provisioning and deployment pipelines using Terraform and Kubernetes. Optimize cloud costs and improve system reliability.",
     eligibility: "Knowledge of Linux fundamentals, Docker, and AWS. 2025 grads.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(15)
   },
   {
@@ -228,6 +254,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "A 3-month research internship focused on zero-knowledge rollups and L2 scalability solutions. You will be writing technical research papers and PoC code.",
     eligibility: "Strong background in cryptography and mathematics. Experience with Solidity/Rust is a plus.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(6)
   },
   {
@@ -244,6 +272,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: false,
     description: "One of Eastern India's largest student-run hackathons. Featuring tracks in Web3, AI/ML, AR/VR, and Open Innovation.",
     eligibility: "Open to all enrolled university students.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(20)
   },
   {
@@ -260,6 +290,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Create engaging educational content, manage YouTube channels, and develop SEO-friendly blog posts to drive learner acquisition.",
     eligibility: "Excellent written communication in English and Hindi. Any degree.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(12)
   },
   {
@@ -276,6 +308,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Help scale our real-time messaging infrastructure. You'll be porting high-throughput Elixir services to Rust and optimizing memory usage.",
     eligibility: "Must be enrolled in a university program. Proven experience with Rust or C++.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(3)
   },
   {
@@ -292,6 +326,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Work on the Instamart team to analyze user behavior, run A/B tests, and write PRDs for new grocery delivery features.",
     eligibility: "Final year students. Strong analytical skills (SQL) and product sense.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(9)
   },
   {
@@ -308,6 +344,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: true,
     description: "Build enterprise sustainability solutions using SAP BTP. Mentorship provided by senior SAP engineers.",
     eligibility: "Undergraduates in India. Solo or teams of 2.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(15)
   },
   {
@@ -324,6 +362,8 @@ export const MOCK_OPPORTUNITIES: Opportunity[] = [
     verified: false,
     description: "Develop hyper-casual mobile games using Unity. Work on rapid prototyping and game mechanics iteration.",
     eligibility: "Portfolio of playable games required. Proficiency in C# and Unity 3D.",
+    status: 'live',
+    link: 'https://example.com/apply',
     postedAt: subtractDays(5)
   }
 ];
@@ -394,4 +434,11 @@ export let MOCK_TRACKED: TrackedOpportunity[] = [
     addedAt: subtractDays(8),
     updatedAt: subtractDays(8)
   }
+];
+
+
+export let MOCK_ACTIVITY_LOG: ActivityLog[] = [
+  { id: 'act-1', actor: 'Admin', action: 'created', targetTitle: 'Frontend Engineering Intern', timestamp: addHours(-2) },
+  { id: 'act-2', actor: 'System', action: 'closed', targetTitle: 'Data Science Intern', timestamp: addDays(-1) },
+  { id: 'act-3', actor: 'Admin', action: 'updated', targetTitle: 'ETHIndia 2026', timestamp: addDays(-3) }
 ];

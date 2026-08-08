@@ -12,6 +12,9 @@ import { TrackedKanban } from "./pages/student/Tracked";
 import { StudentCalendar } from "./pages/student/Calendar";
 import { TrackedProvider } from "./contexts/TrackedContext";
 
+import { PostOpportunity } from "./pages/admin/PostOpportunity";
+import { ManageListings } from "./pages/admin/ManageListings";
+
 function RootRedirect() {
   const { user, role } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
@@ -41,8 +44,9 @@ export default function App() {
 
           <Route path="/admin" element={<AppShell allowedRole="admin" />}>
             <Route index element={<AdminDashboard />} />
-            <Route path="post" element={<AdminDashboard />} />
-            <Route path="manage" element={<AdminDashboard />} />
+            <Route path="post" element={<PostOpportunity />} />
+            <Route path="opportunities/:id/edit" element={<PostOpportunity />} />
+            <Route path="manage" element={<ManageListings />} />
             <Route path="moderation" element={<AdminDashboard />} />
             <Route path="settings" element={<AdminDashboard />} />
           </Route>

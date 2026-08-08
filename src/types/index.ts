@@ -23,7 +23,12 @@ export interface Opportunity {
   verified: boolean;
   description: string;
   eligibility: string;
+  status: 'draft' | 'live' | 'closed';
+  publishAt?: string; // ISO string
   postedAt: string; // ISO string
+  link: string;
+  duration?: string;
+  teamSize?: string;
 }
 
 export type PipelineStatus = 'interested' | 'applied' | 'interview' | 'accepted' | 'rejected';
@@ -37,4 +42,12 @@ export interface TrackedOpportunity {
   interviewDate?: string; // ISO string if applicable
   addedAt: string; // ISO string
   updatedAt: string; // ISO string
+}
+
+export interface ActivityLog {
+  id: string;
+  actor: string;
+  action: 'created' | 'updated' | 'deleted' | 'approved' | 'rejected' | 'closed';
+  targetTitle: string;
+  timestamp: string;
 }
