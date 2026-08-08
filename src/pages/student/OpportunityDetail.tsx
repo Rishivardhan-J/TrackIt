@@ -7,13 +7,14 @@ import { Card } from "../../components/ui/Card";
 import { OrgBadge } from "../../components/ui/OrgBadge";
 import { CountdownBadge } from "../../components/ui/CountdownBadge";
 import { Button } from "../../components/ui/Button";
+import { Skeleton, SkeletonCard } from "../../components/ui/Skeleton";
 import { Select } from "../../components/ui/Select";
 import { IconArrowLeft, IconExternalLink, IconMapPin, IconCash, IconClock, IconSend } from "@tabler/icons-react";
 import { Textarea } from "../../components/ui/Textarea";
 
 export function OpportunityDetail() {
   const { id } = useParams();
-  const { tracked, track, updateStatus, loading: trackedLoading } = useTracked();
+  const { tracked, track, updateStatus } = useTracked();
   
   const [opp, setOpp] = React.useState<Opportunity | null>(null);
   const [comments, setComments] = React.useState<any[]>([]);
@@ -31,8 +32,22 @@ export function OpportunityDetail() {
     }
   }, [id]);
 
-  if (loading || trackedLoading) {
-    return <div className="p-8 text-text-secondary text-[13px]">Loading details...</div>;
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-6 max-w-5xl mx-auto h-full pb-24">
+        <Skeleton className="h-8 w-48 mb-4" />
+        <Skeleton className="h-16 w-1/2" />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+          <div className="lg:col-span-2 flex flex-col gap-6">
+            <Skeleton className="h-40 w-full" />
+            <Skeleton className="h-40 w-full" />
+          </div>
+          <div className="flex flex-col gap-6">
+            <SkeletonCard />
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (!opp) {

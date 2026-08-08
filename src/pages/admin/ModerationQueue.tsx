@@ -6,6 +6,8 @@ import { Card } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Textarea } from "../../components/ui/Textarea";
+import { Skeleton } from "../../components/ui/Skeleton";
+import { EmptyState } from "../../components/ui/EmptyState";
 import { IconCheck, IconX, IconFlag, IconEdit, IconSearch } from "@tabler/icons-react";
 import { cn } from "../../lib/utils";
 import { formatDistanceToNow } from "date-fns";
@@ -112,15 +114,25 @@ export function ModerationQueue() {
                 </thead>
                 <tbody>
                   {loading ? (
-                    <tr><td colSpan={4} className="p-12 text-center text-text-secondary">Loading queue...</td></tr>
+                    [...Array(5)].map((_, i) => (
+                      <tr key={i} className="border-b border-border/50">
+                        <td className="p-4"><Skeleton className="h-5 w-20 rounded-full" /></td>
+                        <td className="p-4">
+                          <Skeleton className="h-5 w-48 mb-1" />
+                          <Skeleton className="h-3 w-32" />
+                        </td>
+                        <td className="p-4"><Skeleton className="h-4 w-32" /></td>
+                        <td className="p-4"><Skeleton className="h-4 w-24" /></td>
+                      </tr>
+                    ))
                   ) : filteredSubmissions.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="p-16 text-center">
-                        <div className="w-12 h-12 bg-safe/10 text-safe rounded-full flex items-center justify-center mx-auto mb-4">
-                          <IconCheck className="w-6 h-6" />
-                        </div>
-                        <h3 className="text-text-primary font-medium mb-1">You're all caught up!</h3>
-                        <p className="text-text-secondary text-[13px]">No pending submissions in the queue.</p>
+                      <td colSpan={4}>
+                        <EmptyState 
+                          icon={<IconCheck size={24} className="text-safe" />} 
+                          title="You're all caught up!" 
+                          description="No pending submissions in the queue." 
+                        />
                       </td>
                     </tr>
                   ) : (

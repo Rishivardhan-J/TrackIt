@@ -18,6 +18,7 @@ import { ManageListings } from "./pages/admin/ManageListings";
 import { AuditLog } from "./pages/admin/AuditLog";
 import { ImportCSV } from "./pages/admin/ImportCSV";
 import { ModerationQueue } from "./pages/admin/ModerationQueue";
+import { ErrorBoundary } from "./components/layout/ErrorBoundary";
 
 function RootRedirect() {
   const { user, role } = useAuth();
@@ -27,39 +28,41 @@ function RootRedirect() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<RootRedirect />} />
-          <Route path="/login" element={<Login />} />
-          
-          <Route path="/student" element={
-            <TrackedProvider>
-              <AppShell allowedRole="student" />
-            </TrackedProvider>
-          }>
-            <Route index element={<StudentDashboard />} />
-            <Route path="opportunities" element={<OpportunitiesBrowse />} />
-            <Route path="opportunities/:id" element={<OpportunityDetail />} />
-            <Route path="tracked" element={<TrackedKanban />} />
-            <Route path="calendar" element={<StudentCalendar />} />
-            <Route path="settings" element={<StudentDashboard />} />
-          </Route>
+    <ErrorBoundary>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<RootRedirect />} />
+            <Route path="/login" element={<Login />} />
+            
+            <Route path="/student" element={
+              <TrackedProvider>
+                <AppShell allowedRole="student" />
+              </TrackedProvider>
+            }>
+              <Route index element={<StudentDashboard />} />
+              <Route path="opportunities" element={<OpportunitiesBrowse />} />
+              <Route path="opportunities/:id" element={<OpportunityDetail />} />
+              <Route path="tracked" element={<TrackedKanban />} />
+              <Route path="calendar" element={<StudentCalendar />} />
+              <Route path="settings" element={<StudentDashboard />} />
+            </Route>
 
-          <Route path="/admin" element={<AppShell allowedRole="admin" />}>
-            <Route index element={<AdminDashboard />} />
-            <Route path="post" element={<PostOpportunity />} />
-            <Route path="opportunities/:id/edit" element={<PostOpportunity />} />
-            <Route path="manage" element={<ManageListings />} />
-            <Route path="moderation" element={<ModerationQueue />} />
-            <Route path="import" element={<ImportCSV />} />
-            <Route path="audit" element={<AuditLog />} />
-            <Route path="settings" element={<AdminDashboard />} />
-          </Route>
+            <Route path="/admin" element={<AppShell allowedRole="admin" />}>
+              <Route index element={<AdminDashboard />} />
+              <Route path="post" element={<PostOpportunity />} />
+              <Route path="opportunities/:id/edit" element={<PostOpportunity />} />
+              <Route path="manage" element={<ManageListings />} />
+              <Route path="moderation" element={<ModerationQueue />} />
+              <Route path="import" element={<ImportCSV />} />
+              <Route path="audit" element={<AuditLog />} />
+              <Route path="settings" element={<AdminDashboard />} />
+            </Route>
 
-          <Route path="/dev/components" element={<DevComponents />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+            <Route path="/dev/components" element={<DevComponents />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

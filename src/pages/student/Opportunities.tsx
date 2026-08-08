@@ -8,7 +8,9 @@ import { CountdownBadge } from "../../components/ui/CountdownBadge";
 import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
 import { cn } from "../../lib/utils";
-import { IconSearch, IconAdjustmentsHorizontal } from "@tabler/icons-react";
+import { SkeletonCard } from "../../components/ui/Skeleton";
+import { EmptyState } from "../../components/ui/EmptyState";
+import { IconSearch, IconAdjustmentsHorizontal, IconBriefcaseOff } from "@tabler/icons-react";
 
 export function OpportunitiesBrowse() {
   const [opportunities, setOpportunities] = React.useState<Opportunity[]>([]);
@@ -78,7 +80,17 @@ export function OpportunitiesBrowse() {
   }, [opportunities, search, type, compensation, location, selectedTags, sortBy]);
 
   if (loading) {
-    return <div className="p-8 text-text-secondary text-[13px]">Loading opportunities...</div>;
+    return (
+      <div className="flex flex-col gap-6 max-w-7xl mx-auto h-full pb-12">
+        <div className="h-16 mb-4"></div>
+        <div className="flex flex-col md:flex-row gap-8 items-start">
+          <aside className="hidden md:flex w-64 flex-shrink-0 flex-col gap-6"></aside>
+          <div className="flex-1 w-full grid grid-cols-1 xl:grid-cols-2 gap-4">
+            {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -216,19 +228,19 @@ export function OpportunitiesBrowse() {
 
           {filteredAndSorted.length === 0 ? (
             <Card className="flex flex-col items-center justify-center py-20 gap-4 mt-4 border-dashed bg-transparent">
-              <div className="h-12 w-12 rounded-full bg-surface-3 flex items-center justify-center text-text-muted">
-                <IconSearch className="h-6 w-6" />
-              </div>
-              <div className="text-center">
-                <h3 className="text-[15px] font-semibold text-text-primary">No opportunities found</h3>
-                <p className="text-[13px] text-text-secondary mt-1">Try adjusting your filters or search query.</p>
-              </div>
-              <button 
-                onClick={clearFilters}
-                className="text-[13px] font-medium text-accent hover:text-accent/80 transition-colors mt-2 cursor-pointer"
-              >
-                Clear all filters
-              </button>
+              <EmptyState 
+                icon={<IconBriefcaseOff size={32} />} 
+                title="No opportunities found" 
+                description="Try adjusting your filters or search query." 
+                action={
+                  <button 
+                    onClick={clearFilters}
+                    className="text-[13px] font-medium text-accent hover:text-accent/80 transition-colors mt-2 cursor-pointer"
+                  >
+                    Clear all filters
+                  </button>
+                }
+              />
             </Card>
           ) : (
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">

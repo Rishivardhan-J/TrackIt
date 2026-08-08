@@ -11,6 +11,7 @@ import { OrgBadge } from "../../components/ui/OrgBadge";
 import { CountdownBadge } from "../../components/ui/CountdownBadge";
 import { Button } from "../../components/ui/Button";
 import { Textarea } from "../../components/ui/Textarea";
+import { SkeletonCard } from "../../components/ui/Skeleton";
 import { IconLayoutKanban, IconList, IconX, IconTrash, IconGripVertical } from "@tabler/icons-react";
 import { cn } from "../../lib/utils";
 
@@ -66,8 +67,21 @@ export function TrackedKanban() {
     }
   };
 
-  if (loading) return <div className="p-8 text-text-secondary text-[13px]">Loading pipeline...</div>;
-
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-6 h-full pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 h-full">
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className="flex flex-col gap-3">
+              <SkeletonCard />
+              <SkeletonCard />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  
   if (tracked.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-32 gap-4 max-w-6xl mx-auto h-full">

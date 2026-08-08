@@ -3,6 +3,8 @@ import { useAuth } from "../../contexts/AuthContext";
 import { getActivityLog } from "../../lib/dataService";
 import type { ActivityLog as ActivityLogType } from "../../types";
 import { Card } from "../../components/ui/Card";
+import { Skeleton } from "../../components/ui/Skeleton";
+import { EmptyState } from "../../components/ui/EmptyState";
 import { IconSearch, IconLock } from "@tabler/icons-react";
 import { cn } from "../../lib/utils";
 import { formatDistanceToNow, format } from "date-fns";
@@ -95,9 +97,24 @@ export function AuditLog() {
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={4} className="p-12 text-center text-text-secondary">Loading audit log...</td></tr>
+                [...Array(6)].map((_, i) => (
+                  <tr key={i} className="border-b border-border/50">
+                    <td className="p-4"><Skeleton className="h-4 w-24" /></td>
+                    <td className="p-4"><Skeleton className="h-5 w-16 rounded" /></td>
+                    <td className="p-4"><Skeleton className="h-4 w-64" /></td>
+                    <td className="p-4 text-right"><Skeleton className="h-4 w-20 ml-auto" /></td>
+                  </tr>
+                ))
               ) : filteredLogs.length === 0 ? (
-                <tr><td colSpan={4} className="p-12 text-center text-text-secondary">No matching audit logs found.</td></tr>
+                <tr>
+                  <td colSpan={4}>
+                    <EmptyState 
+                      icon={<IconSearch size={24} />} 
+                      title="No matching logs" 
+                      description="No audit logs match your search or filter." 
+                    />
+                  </td>
+                </tr>
               ) : (
                 filteredLogs.map(log => (
                   <tr key={log.id} className="border-b border-border/50 hover:bg-surface-2/30 transition-colors">

@@ -6,6 +6,9 @@ import { StatCard } from "../../components/ui/StatCard";
 import { Card } from "../../components/ui/Card";
 import { OrgBadge } from "../../components/ui/OrgBadge";
 import { CountdownBadge } from "../../components/ui/CountdownBadge";
+import { Skeleton } from "../../components/ui/Skeleton";
+import { EmptyState } from "../../components/ui/EmptyState";
+import { IconBriefcaseOff } from "@tabler/icons-react";
 
 function getGreeting() {
   const hour = new Date().getHours();
@@ -29,7 +32,15 @@ export function StudentDashboard() {
   }, [user]);
 
   if (loading) {
-    return <div className="p-8 text-text-secondary text-[13px]">Loading dashboard...</div>;
+    return (
+      <div className="flex flex-col gap-6 max-w-6xl mx-auto h-full">
+        <Skeleton className="h-8 w-64" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-24" />)}
+        </div>
+        <Skeleton className="h-64 w-full" />
+      </div>
+    );
   }
 
   // Derived states
@@ -90,7 +101,11 @@ export function StudentDashboard() {
           </div>
           <div className="flex flex-col gap-2">
             {closingSoonest.length === 0 ? (
-              <div className="text-[13px] text-text-muted py-4">No tracked opportunities closing soon.</div>
+              <EmptyState 
+                icon={<IconBriefcaseOff size={24} />} 
+                title="No upcoming deadlines" 
+                description="You don't have any tracked opportunities closing in the next 7 days." 
+              />
             ) : (
               closingSoonest.slice(0, 5).map(opp => (
                 <div key={opp.id} className="flex items-center justify-between p-3 rounded bg-surface-2 border border-border hover:border-border-strong transition-colors cursor-pointer group">

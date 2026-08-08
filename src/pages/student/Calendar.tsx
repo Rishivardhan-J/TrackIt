@@ -3,6 +3,7 @@ import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isTod
 import { useTracked } from "../../contexts/TrackedContext";
 import { OrgBadge } from "../../components/ui/OrgBadge";
 import { Card } from "../../components/ui/Card";
+import { Skeleton } from "../../components/ui/Skeleton";
 import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
 import { cn } from "../../lib/utils";
 
@@ -11,7 +12,14 @@ export function StudentCalendar() {
   const [currentDate, setCurrentDate] = React.useState(new Date());
   const [selectedDate, setSelectedDate] = React.useState<Date | null>(null);
 
-  if (loading) return <div className="p-8 text-text-secondary text-[13px]">Loading calendar...</div>;
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-6 max-w-6xl mx-auto h-full pb-12">
+        <Skeleton className="h-8 w-64 mb-4" />
+        <Skeleton className="h-[600px] w-full" />
+      </div>
+    );
+  }
 
   const monthStart = startOfMonth(currentDate);
   const monthEnd = endOfMonth(currentDate);

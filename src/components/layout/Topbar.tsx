@@ -1,7 +1,7 @@
 import { useAuth } from "../../contexts/AuthContext";
 import { useLocation } from "react-router-dom";
 
-export function Topbar() {
+export function Topbar({ onSearchClick }: { onSearchClick?: () => void }) {
   const { user } = useAuth();
   const location = useLocation();
 
@@ -17,9 +17,12 @@ export function Topbar() {
         <h1 className="text-[14px] font-semibold text-text-primary">{title}</h1>
       </div>
       <div className="flex items-center gap-4">
-        <div className="hidden md:flex items-center gap-2 text-[12px] text-text-muted px-2 py-1 rounded border border-border bg-surface-2 cursor-pointer hover:border-border-strong transition-colors">
-          <span>Search</span>
-          <kbd className="font-sans font-medium text-text-secondary">⌘K</kbd>
+        <div 
+          onClick={onSearchClick}
+          className="hidden md:flex items-center gap-2 text-[12px] text-text-muted px-2 py-1 rounded border border-border bg-surface-2 cursor-pointer hover:border-text-primary transition-colors"
+        >
+          <span>Search...</span>
+          <kbd className="font-sans px-1.5 py-0.5 rounded bg-surface-3 text-[10px] border border-border/50">⌘K</kbd>
         </div>
         <div className="h-8 w-8 rounded-full bg-surface-3 flex items-center justify-center text-[12px] font-medium text-text-primary uppercase border border-border">
           {user?.email.substring(0,2)}

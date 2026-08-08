@@ -6,6 +6,7 @@ import { Card } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Checkbox } from "../../components/ui/Checkbox";
+import { EmptyState } from "../../components/ui/EmptyState";
 import { AnalyticsPanel } from "../../components/admin/AnalyticsPanel";
 import { IconEdit, IconCopy, IconTrash, IconSearch, IconTrendingUp } from "@tabler/icons-react";
 import { cn } from "../../lib/utils";
@@ -176,8 +177,12 @@ export function ManageListings() {
               ))}
               {filteredListings.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="p-12 text-center text-text-secondary">
-                    No listings found matching your criteria.
+                  <td colSpan={6}>
+                    <EmptyState 
+                      icon={<IconSearch size={24} />} 
+                      title="No listings found" 
+                      description="No opportunities match your current filters or search query." 
+                    />
                   </td>
                 </tr>
               )}
