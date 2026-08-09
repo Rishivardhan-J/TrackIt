@@ -10,6 +10,7 @@ import { OpportunitiesBrowse } from "./pages/student/Opportunities";
 import { OpportunityDetail } from "./pages/student/OpportunityDetail";
 import { TrackedKanban } from "./pages/student/Tracked";
 import { StudentCalendar } from "./pages/student/Calendar";
+import { Settings as StudentSettings } from "./pages/student/Settings";
 import { TrackedProvider } from "./contexts/TrackedContext";
 
 import { PostOpportunity } from "./pages/admin/PostOpportunity";
@@ -18,6 +19,7 @@ import { ManageListings } from "./pages/admin/ManageListings";
 import { AuditLog } from "./pages/admin/AuditLog";
 import { ImportCSV } from "./pages/admin/ImportCSV";
 import { ModerationQueue } from "./pages/admin/ModerationQueue";
+import { Settings as AdminSettings } from "./pages/admin/Settings";
 import { ErrorBoundary } from "./components/layout/ErrorBoundary";
 
 function RootRedirect() {
@@ -45,7 +47,7 @@ export default function App() {
               <Route path="opportunities/:id" element={<OpportunityDetail />} />
               <Route path="tracked" element={<TrackedKanban />} />
               <Route path="calendar" element={<StudentCalendar />} />
-              <Route path="settings" element={<StudentDashboard />} />
+              <Route path="settings" element={<StudentSettings />} />
             </Route>
 
             <Route path="/admin" element={<AppShell allowedRole="admin" />}>
@@ -56,7 +58,7 @@ export default function App() {
               <Route path="moderation" element={<ModerationQueue />} />
               <Route path="import" element={<ImportCSV />} />
               <Route path="audit" element={<AuditLog />} />
-              <Route path="settings" element={<AdminDashboard />} />
+              <Route path="settings" element={<AdminSettings />} />
             </Route>
 
             <Route path="/dev/components" element={<DevComponents />} />

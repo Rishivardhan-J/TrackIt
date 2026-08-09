@@ -8,7 +8,7 @@ import { Textarea } from "../../components/ui/Textarea";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { MultiSelect } from "../../components/ui/MultiSelect";
 import { IconArrowLeft, IconDeviceFloppy, IconSend } from "@tabler/icons-react";
-import { cn } from "../../lib/utils";
+import { SectionedFormPage } from "../../components/layout/SectionedFormPage";
 
 const SECTIONS = [
   { id: 'basic', label: 'Basic Info' },
@@ -153,42 +153,28 @@ export function PostOpportunity() {
   if (loading) return <div className="p-8 text-text-secondary text-[13px]">Loading form...</div>;
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto pb-32 relative">
-      <Link to="/admin" className="inline-flex items-center gap-2 text-[13px] text-text-secondary hover:text-text-primary transition-colors w-fit">
-        <IconArrowLeft className="w-4 h-4" /> Back to Dashboard
-      </Link>
-
-      <div className="flex items-end justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
-            {id ? 'Edit Opportunity' : 'Post New Opportunity'}
-          </h1>
-          <p className="text-[14px] text-text-secondary mt-1">Fill out the details below to publish to the student platform.</p>
-        </div>
-      </div>
-
-      <div className="flex gap-8 items-start relative mt-4">
-        {/* Sticky Left Rail Nav */}
-        <div className="w-48 sticky top-24 hidden md:flex flex-col gap-1">
-          {SECTIONS.map(sec => (
-            <button
-              key={sec.id}
-              onClick={() => {
-                setActiveSection(sec.id);
-                document.getElementById(sec.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className={cn(
-                "text-left px-3 py-2 rounded text-[13px] font-medium transition-colors",
-                activeSection === sec.id ? "bg-surface-2 text-text-primary" : "text-text-secondary hover:text-text-primary"
-              )}
-            >
-              {sec.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Scrollable Form */}
-        <div className="flex-1 flex flex-col gap-10">
+    <SectionedFormPage
+      title={id ? 'Edit Opportunity' : 'Post New Opportunity'}
+      description="Fill out the details below to publish to the student platform."
+      backLink={
+        <Link to="/admin" className="inline-flex items-center gap-2 text-[13px] text-text-secondary hover:text-text-primary transition-colors">
+          <IconArrowLeft className="w-4 h-4" /> Back to Dashboard
+        </Link>
+      }
+      sections={SECTIONS}
+      activeSection={activeSection}
+      onSectionChange={setActiveSection}
+      footerActions={
+        <>
+          <Button variant="secondary" onClick={() => handleSave('draft')} disabled={saving} className="gap-2">
+            <IconDeviceFloppy className="w-4 h-4" /> Save as Draft
+          </Button>
+          <Button onClick={() => handleSave('live')} disabled={saving} className="gap-2 px-8">
+            <IconSend className="w-4 h-4" /> {publishScheduled ? 'Schedule' : 'Publish'}
+          </Button>
+        </>
+      }
+    >
           
           <section id="basic" className="flex flex-col gap-6 scroll-mt-24">
             <h2 className="text-lg font-semibold border-b border-border pb-2">Basic Info</h2>
@@ -336,22 +322,6 @@ export function PostOpportunity() {
             )}
           </div>
 
-        </div>
-      </div>
-
-      {/* Sticky Bottom Bar */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-surface-1/80 backdrop-blur-md border-t border-border flex justify-end z-50">
-        <div className="flex gap-4 w-full max-w-6xl mx-auto px-4 md:px-8">
-          <div className="flex-1" />
-          <Button variant="secondary" onClick={() => handleSave('draft')} disabled={saving} className="gap-2">
-            <IconDeviceFloppy className="w-4 h-4" /> Save as Draft
-          </Button>
-          <Button onClick={() => handleSave('live')} disabled={saving} className="gap-2 px-8">
-            <IconSend className="w-4 h-4" /> {publishScheduled ? 'Schedule' : 'Publish'}
-          </Button>
-        </div>
-      </div>
-
-    </div>
+    </SectionedFormPage>
   );
 }

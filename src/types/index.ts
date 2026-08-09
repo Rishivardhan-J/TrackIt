@@ -60,3 +60,23 @@ export interface Submission extends Omit<Opportunity, 'trackCount' | 'viewCount'
   moderationStatus: 'pending' | 'flagged' | 'approved' | 'rejected';
   internalNote?: string;
 }
+
+export interface UserProfile {
+  name: string;
+  college?: string;
+  branch?: string;
+  graduationYear?: string;
+}
+
+export interface StudentNotificationPrefs {
+  deadlineReminders: boolean;
+  interviewReminders: boolean;
+  weeklyDigest: boolean;
+  moderationUpdates: boolean;
+}
+
+export interface AdminNotificationPrefs {
+  newSubmissions: boolean;
+  closingDigest: boolean;
+  auditLog: boolean;
+}

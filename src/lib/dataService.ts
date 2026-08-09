@@ -280,3 +280,28 @@ export const bulkImportOpportunities = async (opportunities: Omit<Opportunity, '
     timestamp: new Date().toISOString()
   });
 };
+
+import type { UserProfile, StudentNotificationPrefs, AdminNotificationPrefs } from '../types';
+
+export const updateUserProfile = async (uid: string, data: Partial<UserProfile>): Promise<void> => {
+  await delay(300);
+  // In a real app, update DB. Here, we can also update local storage if it's the current user.
+  const saved = localStorage.getItem('trackit_user');
+  if (saved) {
+    const user = JSON.parse(saved);
+    if (user.id === uid) {
+      localStorage.setItem('trackit_user', JSON.stringify({ ...user, ...data }));
+    }
+  }
+};
+
+export const updateNotificationPrefs = async (uid: string, prefs: Partial<StudentNotificationPrefs | AdminNotificationPrefs>): Promise<void> => {
+  await delay(300);
+  localStorage.setItem(`trackit_prefs_${uid}`, JSON.stringify(prefs));
+};
+
+export const getNotificationPrefs = async (uid: string): Promise<any> => {
+  await delay(200);
+  const saved = localStorage.getItem(`trackit_prefs_${uid}`);
+  return saved ? JSON.parse(saved) : null;
+};

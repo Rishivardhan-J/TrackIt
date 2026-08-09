@@ -2,9 +2,11 @@ import { NavLink } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { cn } from "../../lib/utils";
 import { IconLayoutDashboard, IconBriefcase, IconBookmark, IconCalendar, IconSettings, IconPlus, IconListDetails, IconShieldCheck } from "@tabler/icons-react";
+import { useLogout } from "../../hooks/useLogout";
 
 export function Sidebar() {
-  const { role, logout } = useAuth();
+  const { role } = useAuth();
+  const { triggerLogout, LogoutModal } = useLogout();
 
   const studentLinks = [
     { to: "/student", label: "Dashboard", icon: IconLayoutDashboard, end: true },
@@ -51,12 +53,13 @@ export function Sidebar() {
       </div>
       <div className="p-4 border-t border-border">
         <button 
-          onClick={logout}
+          onClick={triggerLogout}
           className="flex items-center gap-3 px-3 py-2 w-full rounded-btn text-[13px] font-medium text-text-secondary hover:text-text-primary hover:bg-surface-2 transition-colors cursor-pointer"
         >
           Logout
         </button>
       </div>
+      {LogoutModal}
     </aside>
   );
 }
