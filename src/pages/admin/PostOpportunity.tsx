@@ -153,7 +153,7 @@ export function PostOpportunity() {
   if (loading) return <div className="p-8 text-text-secondary text-[13px]">Loading form...</div>;
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto h-full pb-24 relative">
+    <div className="flex flex-col gap-6 max-w-5xl mx-auto pb-32 relative">
       <Link to="/admin" className="inline-flex items-center gap-2 text-[13px] text-text-secondary hover:text-text-primary transition-colors w-fit">
         <IconArrowLeft className="w-4 h-4" /> Back to Dashboard
       </Link>
